@@ -1,3 +1,25 @@
+# Java `BigInteger` Factorial Performance & Memory Benchmarks
+
+Because Java's `BigInteger` switches from standard quadratic multiplication ($O(n^2)$) to Karatsuba ($O(n^{1.58})$) and Toom-Cook ($O(n^{1.46})$) algorithms for larger numbers, execution time scales non-linearly as digit count grows.
+
+## Benchmark Reference Table
+
+| Upper Limit ($n$) | Digits in $n!$ | Approximate Execution Time | Memory Footprint (`BigInteger`) | Recommended Use Case                  |
+|:------------------|:---------------|:---------------------------|:--------------------------------|:--------------------------------------|
+| **1,000**         | 2,568          | < 1 ms                     | ~1 KB                           | Instant UI responses & strict APIs    |
+| **10,000**        | 35,660         | ~5–15 ms                   | ~15 KB                          | **Recommended default** (fast & safe) |
+| **50,000**        | 213,237        | ~150–400 ms                | ~90 KB                          | Heavy math / scientific utilities     |
+| **100,000**       | 456,574        | ~1–2 seconds               | ~190 KB                         | Background worker threads only        |
+| **1,000,000**     | 5,565,709      | ~60+ seconds               | ~2.3 MB                         | High risk of thread starvation / DoS  |
+
+## Implementation Notes & Guardrails
+
+* **Primitive Overflow Boundaries:**
+    * Max `int` factorial: `12!` (`479,001,600`)
+    * Max `long` factorial: `20!` (`2,432,902,008,176,640,000`)
+* **Incremental Loops vs. Full Factorials:** Methods like `countCombinations` ($nCr$) and `countArrangements` ($nPr$) use incremental multiplication/division loops rather than full factorials, allowing them to handle $n = 1,000,000$ in microseconds when $k$ is small.
+* **Exponentiation Guardrail:** When calculating arrangements with replacement ($n^k$ via `BigInteger.pow(k)`), enforce a separate upper cap on $k$ (e.g., `MAX_EXPONENT_K = 10_000`) to prevent CPU exhaustion.
+
 # Combinatorics Cheat Sheet
 
 | Type                                                        | Order Matters? | Repetition Allowed? |                                      Formula                                       | Real-Life Example                                                                                           | Java Code Logic                                                                                    |                                                                                String example                                                                                |
