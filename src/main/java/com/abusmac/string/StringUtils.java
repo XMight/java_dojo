@@ -1,7 +1,9 @@
 package com.abusmac.string;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
+import java.util.stream.Collectors;
 
 public class StringUtils {
     public static List<String> splitIntoSameLengthNumbers(String s, int len, int splitLen) {
@@ -19,5 +21,11 @@ public class StringUtils {
         }
 
         return result;
+    }
+
+    public static List<Long> splitIntoLongs(String input) {
+        String[] lines = input.split("\n");
+
+        return Arrays.stream(lines).map(Long::valueOf).toList();
     }
 }

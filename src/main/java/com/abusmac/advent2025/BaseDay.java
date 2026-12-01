@@ -10,7 +10,7 @@ import java.util.List;
 import java.util.concurrent.Callable;
 
 public abstract class BaseDay implements Callable<Number> {
-    private static final Logger LOGGER = LoggerFactory.getLogger(Day3.class);
+    private static final Logger LOGGER = LoggerFactory.getLogger(BaseDay.class);
 
     public static long runWithProfiling(Callable<? extends Number> callable) throws Exception {
         long before = System.nanoTime();
